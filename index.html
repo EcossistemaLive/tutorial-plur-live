@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial de Levantamento & Plano de Ação — Plur Movimento</title>
+  
+  <!-- Fontes Oficiais Live -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+  
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    /* Design System Live V6.0 — Protocolo Elite */
+    :root {
+      --live-deep: #06192a;           /* Azul Petróleo - Fundo */
+      --live-accent: #00e800;         /* Verde Vibrante - Ação/CTA */
+      --live-accent-dim: rgba(0, 232, 0, 0.12);
+      --live-glass: rgba(10, 36, 61, 0.75);
+      --live-glass-hover: rgba(15, 45, 75, 0.90);
+      --live-glass-card: rgba(255, 255, 255, 0.03);
+      --live-glass-border: rgba(255, 255, 255, 0.08);
+      --live-text-light: #ffffff;
+      --live-text-dim: #a0aec0;
+      
+      --glass-blur: blur(20px) saturate(180%);
+      --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-fluid: cubic-bezier(0.4, 0.0, 0.2, 1);
+      
+      --shadow-premium: 0 15px 35px rgba(0, 0, 0, 0.4), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background-color: var(--live-deep);
+      background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+      color: var(--live-text-light);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--live-glass-border);
+      margin-bottom: 3rem;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .logo-img {
+      height: 55px;
+      object-fit: contain;
+      transition: transform 0.4s var(--spring-bounce);
+    }
+    
+    .logo-img:hover {
+      transform: scale(1.08) rotate(-2deg);
+    }
+    
+    .brand-tag {
+      background-color: var(--live-accent-dim);
+      border: 1px solid var(--live-accent);
+      color: var(--live-accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0, 232, 0, 0.1) 0%, rgba(6, 25, 42, 0) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 30%, #a0a0a0 70%, var(--live-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--live-text-dim);
+      max-width: 700px;
+      margin: 0 auto 2rem auto;
+      font-family: 'Merriweather', serif;
+      font-style: italic;
+    }
+    
+    /* Global Progress Tracker Bar */
+    .progress-widget {
+      background: var(--live-glass);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--live-glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 3rem;
+      box-shadow: var(--shadow-premium);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+    
+    .progress-info {
+      flex: 1;
+    }
+    
+    .progress-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .progress-bar-container {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--live-accent) 0%, #a0e800 100%);
+      box-shadow: 0 0 10px var(--live-accent);
+      border-radius: 5px;
+      transition: width 0.6s var(--spring-bounce);
+    }
+    
+    .progress-percentage {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--live-accent);
+      min-width: 80px;
+      text-align: right;
+    }
+    
+    /* Grid de Perfis */
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    
+    @media (max-width: 768px) {
+      .profiles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .profile-card {
+      background: var(--live-glass);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--live-glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-premium);
+      transition: all 0.4s var(--spring-bounce);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--live-accent);
+      opacity: 0.8;
+    }
+    
+    .profile-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0, 232, 0, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 232, 0, 0.05), var(--shadow-premium);
+    }
+    
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .profile-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--live-accent-dim);
+      border: 1px solid var(--live-accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--live-accent);
+    }
+    
+    .profile-name h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    
+    .profile-name p {
+      font-size: 0.85rem;
+      color: var(--live-text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Checklist Interactive Styles */
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    
+    .task-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+      transform: translateX(4px);
+    }
+    
+    .task-item.checked {
+      border-color: var(--live-accent-dim);
+      background: rgba(0, 232, 0, 0.02);
+    }
+    
+    .task-checkbox {
+      width: 22px;
+      height: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s var(--spring-bounce);
+    }
+    
+    .task-item.checked .task-checkbox {
+      border-color: var(--live-accent);
+      background-color: var(--live-accent);
+      color: var(--live-deep);
+    }
+    
+    .task-checkbox i {
+      font-size: 14px;
+      display: none;
+      font-weight: bold;
+    }
+    
+    .task-item.checked .task-checkbox i {
+      display: block;
+    }
+    
+    .task-content {
+      flex: 1;
+    }
+    
+    .task-title {
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+      transition: color 0.2s ease;
+    }
+    
+    .task-item.checked .task-title {
+      text-decoration: line-through;
+      color: var(--live-text-dim);
+    }
+    
+    .task-desc {
+      font-size: 0.85rem;
+      color: var(--live-text-dim);
+      font-family: 'Merriweather', serif;
+    }
+    
+    /* Tutorial Steps Timeline */
+    .steps-section {
+      background: var(--live-glass);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--live-glass-border);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: var(--shadow-premium);
+      margin-bottom: 4rem;
+    }
+    
+    .steps-section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .steps-section-header h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--live-accent) 0%, rgba(255, 255, 255, 0.05) 100%);
+    }
+    
+    .timeline-item {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .timeline-badge {
+      position: absolute;
+      left: -3rem;
+      top: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--live-deep);
+      border: 2px solid var(--live-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--live-accent);
+      z-index: 2;
+      box-shadow: 0 0 10px rgba(0, 232, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .timeline-item.active .timeline-badge {
+      background: var(--live-accent);
+      color: var(--live-deep);
+      transform: scale(1.15);
+      box-shadow: 0 0 15px var(--live-accent);
+    }
+    
+    .timeline-content {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .timeline-item.active .timeline-content {
+      background: rgba(255, 255, 255, 0.02);
+      border-color: rgba(0, 232, 0, 0.2);
+    }
+    
+    .timeline-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .timeline-item.active .timeline-title {
+      color: var(--live-accent);
+    }
+    
+    .timeline-text {
+      color: var(--live-text-dim);
+      font-family: 'Merriweather', serif;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    
+    .timeline-badge-tag {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--live-text-light);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .timeline-item.active .timeline-badge-tag {
+      background-color: var(--live-accent-dim);
+      color: var(--live-accent);
+      border: 1px solid rgba(0, 232, 0, 0.2);
+    }
+    
+    /* Call Action Card */
+    .call-action {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(6, 25, 42, 0.9) 0%, rgba(10, 36, 61, 0.9) 100%);
+      border: 1px solid var(--live-accent);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 20px 50px rgba(0, 232, 0, 0.05), var(--shadow-premium);
+      margin-bottom: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .call-action::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      right: -50px;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(0, 232, 0, 0.15) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    .call-action h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    
+    .call-action p {
+      font-family: 'Merriweather', serif;
+      font-style: italic;
+      color: var(--live-text-dim);
+      max-width: 600px;
+      margin: 0 auto 2rem auto;
+    }
+    
+    .btn-action {
+      background: var(--live-accent);
+      color: var(--live-deep);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0, 232, 0, 0.25);
+      transition: all 0.3s var(--spring-bounce);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    
+    .btn-action:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 232, 0, 0.4);
+    }
+    
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--live-glass-border);
+      padding-top: 2rem;
+      padding-bottom: 3rem;
+      text-align: center;
+    }
+    
+    .developer-credit {
+      font-size: 0.75rem;
+      opacity: 0.4;
+      font-style: italic;
+      text-align: center;
+      margin-top: 1rem;
+      color: var(--live-text-dim);
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--live-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--live-accent-dim);
+      border: 1px solid var(--live-accent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header -->
+    <header>
+      <div class="logo-container">
+        <img class="logo-img" src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-36.png" alt="Live Consultoria Logo">
+        <span class="brand-tag">AQÚI Framework</span>
+      </div>
+      <div>
+        <span style="font-size: 0.85rem; color: var(--live-text-dim);">Cliente: <strong>Plur Movimento</strong></span>
+      </div>
+    </header>
+    
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Guia de Execução & Levantamento de Dados</h1>
+      <p>Tutorial interativo passo a passo desenhado especificamente para orientar o Théo e a Morgana no levantamento de insumos e na execução das novas rotinas táticas da Plur.</p>
+    </section>
+    
+    <!-- Sticky Progress Tracker Widget -->
+    <div class="progress-widget" id="progressWidget">
+      <div class="progress-info">
+        <div class="progress-title">
+          <i data-lucide="sparkles" style="color: var(--live-accent); width: 18px; height: 18px;"></i>
+          <span>Progresso do Levantamento de Dados da Plur</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+      <div class="progress-percentage" id="progressPercent">0%</div>
+    </div>
+    
+    <!-- Profiles Section -->
+    <div class="profiles-grid">
+      
+      <!-- Théo Profile -->
+      <div class="profile-card" id="theoCard">
+        <div class="profile-header">
+          <div class="profile-icon">
+            <i data-lucide="user-check"></i>
+          </div>
+          <div class="profile-name">
+            <h2>Théo Castilho</h2>
+            <p>Sócio Gestor · Governança & Planejamento</p>
+          </div>
+        </div>
+        <div style="margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--live-text-dim); font-family: 'Merriweather', serif; font-style: italic;">
+          Sua principal missão nesta etapa é liderar o levantamento dos dados societários, imobilizados e consolidação do valuation, além de garantir o ritmo de alinhamento com o João Pedro.
+        </div>
+        <ul class="task-list">
+          <li class="task-item" onclick="toggleTask(this, 'theo')">
+            <div class="task-checkbox"><i data-lucide="check"></i></div>
+            <div class="task-content">
+              <div class="task-title">Fechamento do Acordo com ex-sócia</div>
+              <div class="task-desc">Alinhar os valores finais de parcelamento e a minuta do acordo de cessão societária até segunda/terça.</div>
+            </div>
+          </li>
+          <li class="task-item" onclick="toggleTask(this, 'theo')">
+            <div class="task-checkbox"><i data-lucide="check"></i></div>
+            <div class="task-content">
+              <div class="task-title">Inventário de Ativos Imobilizados</div>
+              <div class="task-desc">Listar todos os novos equipamentos comprados recentemente (com valor e data de compra) para atualizar a base de valuation.</div>
+            </div>
+          </li>
+          <li class="task-item" onclick="toggleTask(this, 'theo')">
+            <div class="task-checkbox"><i data-lucide="check"></i></div>
+            <div class="task-content">
+              <div class="task-title">Rotina de Reuniões João & Téo</div>
+              <div class="task-desc">Bloquear 30 min semanais fixos na agenda na segunda-feira para alinhamento societário.</div>
+            </div>
+          </li>
+          <li class="task-item" onclick="toggleTask(this, 'theo')">
+            <div class="task-checkbox"><i data-lucide="check"></i></div>
+            <div class="task-content">
+              <div class="task-title">Centralização Financeira dos Parceiros</div>
+              <div class="task-desc">Notificar formalmente todos os parceiros de modalidades (Pilates, Capoeira) que todo o faturamento dos alunos será centralizado via Plur.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Morgana Profile -->
+      <div class="profile-card" id="morganaCard">
+        <div class="profile-header">
+          <div class="profile-icon">
+            <i data-lucide="database"></i>
+          </div>
+          <div class="profile-name">
+            <h2>Morgana</h2>
+            <p>BPO Financeiro · Rotina e Processos</p>
+          </div>
+        </div>
+        <div style="margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--live-text-dim); font-family: 'Merriweather', serif; font-style: italic;">
+          Sua principal missão é organizar a retaguarda financeira, informando seu quadro de disponibilidade e operando ativamente os pagamentos e relatórios no sistema Next Fit.
+        </div>
+        <ul class="task-list">
+          <li class="task-item" onclick="toggleTask(this, 'morgana')">
+            <div class="task-checkbox"><i data-lucide="check"></i></div>
+            <div class="task-content">
+              <div class="task-title">Declaração de Carga Horária</div>
+              <div class="task-desc">Definir e informar à consultoria a quantidade exata de horas diárias ou semanais disponíveis e quais dias/horários atuará na Plur.</div>
+            </div>
+          </li>
+          <li class="task-item" onclick="toggleTask(this, 'morgana')">
+            <div class="task-checkbox"><i data-lucide="check"></i></div>
+            <div class="task-content">
+              <div class="task-title">Histórico de Movimentações</div>
+              <div class="task-desc">Extrair e consolidar o extrato de contas a pagar e a receber dos últimos 3 meses em planilha.</div>
+            </div>
+          </li>
+          <li class="task-item" onclick="toggleTask(this, 'morgana')">
+            <div class="task-checkbox"><i data-lucide="check"></i></div>
+            <div class="task-content">
+              <div class="task-title">Configuração de Alertas de Concessionárias</div>
+              <div class="task-desc">Criar um calendário específico com D-5 para contas fixas essenciais (Energia, Água, Internet, Next Fit, Aluguel) para evitar bloqueios.</div>
+            </div>
+          </li>
+          <li class="task-item" onclick="toggleTask(this, 'morgana')">
+            <div class="task-checkbox"><i data-lucide="check"></i></div>
+            <div class="task-content">
+              <div class="task-title">Integração do Next Fit com a IA</div>
+              <div class="task-desc">Validar que as novas conversões do robô de pré-atendimento (Plur 2) estão caindo organizadamente no aplicativo.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      
+    </div>
+    
+    <!-- Timeline Steps Section -->
+    <section class="steps-section">
+      <div class="steps-section-header">
+        <h2>Como Executar o Plano de Ação?</h2>
+        <p style="font-family: 'Merriweather', serif; color: var(--live-text-dim); font-style: italic;">O caminho prático dividido em etapas semanais para a consolidação da Plur</p>
+      </div>
+      
+      <div class="timeline">
+        
+        <!-- Step 1 -->
+        <div class="timeline-item active" id="step1">
+          <div class="timeline-badge">1</div>
+          <div class="timeline-content">
+            <div class="timeline-title">
+              <span>Etapa 1: Alinhamento Societário & Acerto Emergencial</span>
+              <span class="timeline-badge-tag">Semana 1</span>
+            </div>
+            <p class="timeline-text">
+              Théo deve validar com a Lanny os termos acordados. O objetivo é fechar as pendências do parcelamento societário da ex-sócia, gerando a paz jurídica que os sócios precisam para trabalhar. Na segunda ou terça-feira, a minuta do Acordo de Extrato Societário deve ser pré-aprovada.
+            </p>
+            <div style="font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; color: var(--live-accent);">
+              <i data-lucide="alert-circle" style="width: 14px; height: 14px;"></i>
+              <span>Meta: Minuta de Acordo assinada digitalmente.</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="timeline-item" id="step2">
+          <div class="timeline-badge">2</div>
+          <div class="timeline-content">
+            <div class="timeline-title">
+              <span>Etapa 2: Definição Operacional do BPO Financeiro</span>
+              <span class="timeline-badge-tag">Semana 1 & 2</span>
+            </div>
+            <p class="timeline-text">
+              Morgana envia seu mapa de horas. A consultoria monta o fluxograma de atividades operacionais financeiras (diárias, semanais e mensais) baseado na carga disponível dela. Théo e Morgana alinham o processo de cobrança no Next Fit, integrando o atendimento do robô inteligente (Plur 2) que qualifica o lead de maneira automática no WhatsApp/Instagram.
+            </p>
+            <div style="font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; color: var(--live-text-dim);">
+              <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i>
+              <span>Meta: Manual de BPO Financeiro implementado e sem atrasos em concessionárias.</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="timeline-item" id="step3">
+          <div class="timeline-badge">3</div>
+          <div class="timeline-content">
+            <div class="timeline-title">
+              <span>Etapa 3: Sinergia e Avaliação para a Fusão com VivaFisio</span>
+              <span class="timeline-badge-tag">Semana 3</span>
+            </div>
+            <p class="timeline-text">
+              Com a casa arrumada, iniciamos o inventário físico atualizado da Plur (incluindo os novos aparelhos comprados) e comparamos com o imobilizado da VivaFisio da Dra. Denise. Calculamos o faturamento real individual e mapeamos as reduções de despesas unificadas (corte de contabilidade duplicada, taxas bancárias integradas, licenças e BPO único). Apresentamos o DRE consolidado mostrando os ganhos de fusão de capital para todos os envolvidos.
+            </p>
+            <div style="font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; color: var(--live-text-dim);">
+              <i data-lucide="trending-up" style="width: 14px; height: 14px;"></i>
+              <span>Meta: Apresentação do Estudo de Viabilidade Econômica aos sócios.</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="timeline-item" id="step4">
+          <div class="timeline-badge">4</div>
+          <div class="timeline-content">
+            <div class="timeline-title">
+              <span>Etapa 4: Contratos Jurídicos UER (Não-Sublocação)</span>
+              <span class="timeline-badge-tag">Semana 4</span>
+            </div>
+            <p class="timeline-text">
+              Adequamos a governança jurídica com os parceiros das diversas modalidades de treino (como Pilates e Capoeira). Elaboramos o contrato de parceria comercial nos termos "Não-Sublocação" (para afastar riscos da lei do inquilinato ou trabalhistas) e aplicamos a centralização do fluxo financeiro — onde todos os alunos de qualquer modalidade pagam diretamente ao caixa da Plur e a Plur realiza o repasse (split) de forma mensal controlada.
+            </p>
+            <div style="font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; color: var(--live-text-dim);">
+              <i data-lucide="shield" style="width: 14px; height: 14px;"></i>
+              <span>Meta: Modelos de contrato UER homologados com parceiros.</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="call-action">
+      <h3>Vamos Iniciar o Levantamento de Insumos?</h3>
+      <p>"O que não é medido não é gerenciado. Com processos claros, a Plur alcançará novos patamares de excelência e crescimento sustentável."</p>
+      <button class="btn-action" onclick="alert('Parabéns pela iniciativa! Use o checklist interativo acima para marcar suas tarefas diárias de levantamento. Compartilhe o progresso com a Live Consultoria.')">
+        <span>Marcar Presença Operacional</span>
+        <i data-lucide="arrow-right"></i>
+      </button>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+      <div class="logo-container" style="justify-content: center; margin-bottom: 1.5rem;">
+        <img class="logo-img" src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-36.png" alt="Live Consultoria Logo" style="height: 35px;">
+      </div>
+      <p style="font-size: 0.8rem; color: var(--live-text-dim);">&copy; 2026 Live Consultoria Empresarial. Todos os direitos reservados de confidencialidade.</p>
+      <div class="developer-credit">Desenvolvido por Cléber Donato</div>
+    </footer>
+    
+  </div>
+
+  <script>
+    // Inicializa ícones Lucide
+    lucide.createIcons();
+    
+    // Controles de Checklist Interativo e Barra de Progresso
+    const totalTasks = 8;
+    let checkedTasks = 0;
+    
+    function toggleTask(element, profile) {
+      element.classList.toggle('checked');
+      
+      // Conta as marcadas
+      const allChecked = document.querySelectorAll('.task-item.checked');
+      checkedTasks = allChecked.length;
+      
+      // Atualiza progresso
+      const percentage = Math.round((checkedTasks / totalTasks) * 100);
+      document.getElementById('progressBar').style.width = percentage + '%';
+      document.getElementById('progressPercent').innerText = percentage + '%';
+      
+      // Dinâmica de realce dos passos do tutorial com base no progresso
+      updateTimelineSteps(percentage);
+    }
+    
+    function updateTimelineSteps(percent) {
+      // Remove todas as ativações
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step2').classList.remove('active');
+      document.getElementById('step3').classList.remove('active');
+      document.getElementById('step4').classList.remove('active');
+      
+      if (percent < 25) {
+        document.getElementById('step1').classList.add('active');
+      } else if (percent >= 25 && percent < 60) {
+        document.getElementById('step2').classList.add('active');
+      } else if (percent >= 60 && percent < 85) {
+        document.getElementById('step3').classList.add('active');
+      } else {
+        document.getElementById('step4').classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
